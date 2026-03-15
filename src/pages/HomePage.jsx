@@ -1,0 +1,225 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+import AuthModal from '../components/AuthModal'
+import CampusMap from '../components/CampusMap'
+import buildings from '../data/buildings'
+import {
+  getTotalFreeSoloSpots,
+  getTotalFreeGroupSpots,
+  getFilteredFreeSoloSpots,
+  getFilteredFreeGroupSpots,
+} from '../data/buildings'
+
+function HomePage({ soloSubmitted, groupSubmitted, soloFilters, groupFilters, onLoginSuccess, onLogout }) {
+  const { user, logout } = useAuth()
+  const [showAuthModal, setShowAuthModal] = useState(false)
+
+  const getFreeSpotsForBuilding = (building) => {
+    const soloFree = soloSubmitted && soloFilters
+      ? getFilteredFreeSoloSpots(building, soloFilters)
+      : getTotalFreeSoloSpots(building)
+
+    const groupFree = groupSubmitted && groupFilters
+      ? getFilteredFreeGroupSpots(building, groupFilters)
+      : getTotalFreeGroupSpots(building)
+
+    return { soloFree, groupFree }
+  }
+
+  const handleLogout = () => {
+    logout()
+    onLogout()
+  }
+
+  return (
+    <div className="home-page">
+      {/* Auth Modal */}
+      <AuthModal
+        isOpen={showAuthModal}
+        onClose={() => setShowAuthModal(false)}
+        onLoginSuccess={onLoginSuccess}
+      />
+
+      {/* Header */}
+      <header className="header">
+        <div className="header-left">
+          <h1 className="logo">
+            <span className="logo-icon">📍</span>
+            UofT Study Finder
+          </h1>
+        </div>
+        <div className="header-right">
+          {user ? (
+            <div className="user-area">
+              <div className="user-info">
+                <div className="user-avatar">
+                  {user.username.charAt(0).toUpperCase()}
+                </div>
+                <span className="user-name">{user.username}</span>
+              </div>
+              <button className="logout-btn" onClick={handleLogout}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <polyline points="16 17 21 12 16 7" />
+                  <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+                Log Out
+              </button>
+            </div>
+          ) : (
+            <button className="login-btn" onClick={() => setShowAuthModal(true)}>
+              <svg
+                className="login-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              Log In / Sign Up
+            </button>
+          )}
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="main-content">
+        {/* Saved Filters Banner */}
+        {user && (soloSubmitted || groupSubmitted) && (
+          <div className="saved-filters-banner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+            </svg>
+            <span>
+              Your saved preferences have been loaded
+              {soloSubmitted && ' (Solo'}
+              {soloSubmitted && groupSubmitted && ' & '}
+              {groupSubmitted && (soloSubmitted ? 'Group)' : '(Group)')}
+              {soloSubmitted && !groupSubmitted && ')'}
+            </span>
+          </div>
+        )}
+
+        {/* Map Legend */}
+        <div className="map-legend">
+          <div className="legend-item">
+            <span className="legend-dot solo-dot"></span>
+            <span>Solo Study Space</span>
+          </div>
+          <div className="legend-item">
+            <span className="legend-dot group-dot"></span>
+            <span>Group Study Space</span>
+          </div>
+          <div className="legend-hint">
+            Numbers indicate available free spots. Click a marker for details.
+          </div>
+        </div>
+
+        {/* Interactive Map */}
+        <CampusMap
+          buildings={buildings}
+          getFreeSpotsForBuilding={getFreeSpotsForBuilding}
+        />
+
+        {/* View All Results Button */}
+        <Link to="/results" className="view-all-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6" />
+            <line x1="8" y1="12" x2="21" y2="12" />
+            <line x1="8" y1="18" x2="21" y2="18" />
+            <line x1="3" y1="6" x2="3.01" y2="6" />
+            <line x1="3" y1="12" x2="3.01" y2="12" />
+            <line x1="3" y1="18" x2="3.01" y2="18" />
+          </svg>
+          View All Results
+        </Link>
+
+        {/* Study Space Options */}
+        <div className="options-container">
+          <Link to="/solo-study" className="option-card solo-card">
+            <div className="option-icon-wrapper solo-icon-bg">
+              <svg
+                className="option-icon"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <div className="option-text">
+              <h2>{soloSubmitted ? 'Edit' : 'Choose'} a Solo Study Space</h2>
+              <p>Find the perfect quiet spot for focused studying</p>
+            </div>
+            <svg
+              className="option-arrow"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </Link>
+
+          <Link to="/group-study" className="option-card group-card">
+            <div className="option-icon-wrapper group-icon-bg">
+              <svg
+                className="option-icon"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <div className="option-text">
+              <h2>{groupSubmitted ? 'Edit' : 'Choose'} a Group Study Space</h2>
+              <p>Discover collaborative spaces for your team</p>
+            </div>
+            <svg
+              className="option-arrow"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </Link>
+        </div>
+      </main>
+    </div>
+  )
+}
+
+export default HomePage
