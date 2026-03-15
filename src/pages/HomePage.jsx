@@ -9,6 +9,7 @@ import {
   getTotalFreeGroupSpots,
   getFilteredFreeSoloSpots,
   getFilteredFreeGroupSpots,
+  nearbyCafes,
 } from '../data/buildings'
 
 function HomePage({ soloSubmitted, groupSubmitted, soloFilters, groupFilters, onLoginSuccess, onLogout }) {
@@ -96,7 +97,7 @@ function HomePage({ soloSubmitted, groupSubmitted, soloFilters, groupFilters, on
 
       {/* Main Content */}
       <main className="main-content">
-        {/* Saved Filters Banner */}
+        {/* Saved Filters Banner (logged-in user) */}
         {user && (soloSubmitted || groupSubmitted) && (
           <div className="saved-filters-banner">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -112,6 +113,27 @@ function HomePage({ soloSubmitted, groupSubmitted, soloFilters, groupFilters, on
           </div>
         )}
 
+        {/* Map Updated Banner (not logged in only) */}
+        {!user && (soloSubmitted || groupSubmitted) && (
+          <div className="map-updated-banner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+            </svg>
+            <span>
+              Map updated to show
+              {soloSubmitted && ' solo'}
+              {soloSubmitted && groupSubmitted && ' &'}
+              {groupSubmitted && ' group'}
+              {' '}study spaces matching your preferences.
+              {!user && (
+                <>
+                  {' '}<button className="banner-login-link" onClick={() => setShowAuthModal(true)}>Log in / Sign up</button> to save your preferences.
+                </>
+              )}
+            </span>
+          </div>
+        )}
+
         {/* Map Legend */}
         <div className="map-legend">
           <div className="legend-item">
@@ -122,6 +144,10 @@ function HomePage({ soloSubmitted, groupSubmitted, soloFilters, groupFilters, on
             <span className="legend-dot group-dot"></span>
             <span>Group Study Space</span>
           </div>
+          <div className="legend-item">
+            <span className="legend-dot cafe-dot"></span>
+            <span>Nearby Café</span>
+          </div>
           <div className="legend-hint">
             Numbers indicate available free spots. Click a marker for details.
           </div>
@@ -131,6 +157,7 @@ function HomePage({ soloSubmitted, groupSubmitted, soloFilters, groupFilters, on
         <CampusMap
           buildings={buildings}
           getFreeSpotsForBuilding={getFreeSpotsForBuilding}
+          nearbyCafes={nearbyCafes}
         />
 
         {/* View All Results Button */}

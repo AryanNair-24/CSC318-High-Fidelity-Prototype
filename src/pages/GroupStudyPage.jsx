@@ -1,32 +1,45 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 
+const CAPACITY_OPTIONS = ['2', '3', '4', '5', '6', '7', '8', '9', '10+']
+
 function GroupStudyPage({ onSubmit, existingFilters }) {
   const navigate = useNavigate()
 
-  const [groupSize, setGroupSize] = useState(existingFilters?.groupSize || '')
-  const [whiteboard, setWhiteboard] = useState(existingFilters?.whiteboard || '')
-  const [projector, setProjector] = useState(existingFilters?.projector || '')
-  const [noiseLevel, setNoiseLevel] = useState(existingFilters?.noiseLevel || '')
-  const [booking, setBooking] = useState(existingFilters?.booking || '')
-  const [building, setBuilding] = useState(existingFilters?.building || '')
-  const [accessibility, setAccessibility] = useState(existingFilters?.accessibility || false)
-  const [timeOfDay, setTimeOfDay] = useState(existingFilters?.timeOfDay || '')
+  const [date, setDate] = useState(existingFilters?.date || '')
+  const [time, setTime] = useState(existingFilters?.time || '')
+  const [spaceType, setSpaceType] = useState(existingFilters?.spaceType || '')
+  const [accessibleSeating, setAccessibleSeating] = useState(existingFilters?.accessibleSeating || false)
+  const [monitorAvailable, setMonitorAvailable] = useState(existingFilters?.monitorAvailable || false)
+  const [whiteChalkBoard, setWhiteChalkBoard] = useState(existingFilters?.whiteChalkBoard || false)
+  const [printersNearby, setPrintersNearby] = useState(existingFilters?.printersNearby || false)
+  const [dimmableLighting, setDimmableLighting] = useState(existingFilters?.dimmableLighting || false)
+  const [naturalLight, setNaturalLight] = useState(existingFilters?.naturalLight || false)
+  const [foodNearby, setFoodNearby] = useState(existingFilters?.foodNearby || false)
+  const [plugPoints, setPlugPoints] = useState(existingFilters?.plugPoints || false)
+  const [capacity, setCapacity] = useState(existingFilters?.capacity || '')
 
   const handleSubmit = (e) => {
     e.preventDefault()
     onSubmit({
-      groupSize,
-      whiteboard,
-      projector,
-      noiseLevel,
-      booking,
-      building,
-      accessibility,
-      timeOfDay,
+      date,
+      time,
+      spaceType,
+      accessibleSeating,
+      monitorAvailable,
+      whiteChalkBoard,
+      printersNearby,
+      dimmableLighting,
+      naturalLight,
+      foodNearby,
+      plugPoints,
+      capacity: capacity ? (capacity === '10+' ? 10 : parseInt(capacity)) : '',
     })
     navigate('/')
   }
+
+  // Get today's date in YYYY-MM-DD format for min attribute
+  const today = new Date().toISOString().split('T')[0]
 
   return (
     <div className="filter-page">
@@ -60,136 +73,7 @@ function GroupStudyPage({ onSubmit, existingFilters }) {
             Select the preferences that match your needs.
           </p>
 
-          {/* Group Size */}
-          <div className="filter-group">
-            <label className="filter-label">
-              <span className="filter-label-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-              </span>
-              Group Size
-            </label>
-            <div className="radio-group">
-              {['2-3 people', '4-6 people', '7-10 people', '10+ people'].map(
-                (opt) => (
-                  <label
-                    key={opt}
-                    className={`radio-option ${groupSize === opt ? 'selected' : ''}`}
-                  >
-                    <input
-                      type="radio"
-                      name="groupSize"
-                      value={opt}
-                      checked={groupSize === opt}
-                      onChange={(e) => setGroupSize(e.target.value)}
-                    />
-                    <span className="radio-label">{opt}</span>
-                  </label>
-                )
-              )}
-            </div>
-          </div>
-
-          {/* Whiteboard */}
-          <div className="filter-group">
-            <label className="filter-label">
-              <span className="filter-label-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M2 3h20v14H2z" />
-                  <line x1="8" y1="21" x2="16" y2="21" />
-                  <line x1="12" y1="17" x2="12" y2="21" />
-                </svg>
-              </span>
-              Whiteboard Availability
-            </label>
-            <div className="radio-group">
-              {['Required', 'Preferred', 'Not Important'].map((opt) => (
-                <label
-                  key={opt}
-                  className={`radio-option ${whiteboard === opt ? 'selected' : ''}`}
-                >
-                  <input
-                    type="radio"
-                    name="whiteboard"
-                    value={opt}
-                    checked={whiteboard === opt}
-                    onChange={(e) => setWhiteboard(e.target.value)}
-                  />
-                  <span className="radio-label">{opt}</span>
-                </label>
-              ))}
-            </div>
-          </div>
-
-          {/* Projector / Screen */}
-          <div className="filter-group">
-            <label className="filter-label">
-              <span className="filter-label-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-                  <line x1="8" y1="21" x2="16" y2="21" />
-                  <line x1="12" y1="17" x2="12" y2="21" />
-                </svg>
-              </span>
-              Projector / Display Screen
-            </label>
-            <div className="radio-group">
-              {['Required', 'Preferred', 'Not Important'].map((opt) => (
-                <label
-                  key={opt}
-                  className={`radio-option ${projector === opt ? 'selected' : ''}`}
-                >
-                  <input
-                    type="radio"
-                    name="projector"
-                    value={opt}
-                    checked={projector === opt}
-                    onChange={(e) => setProjector(e.target.value)}
-                  />
-                  <span className="radio-label">{opt}</span>
-                </label>
-              ))}
-            </div>
-          </div>
-
-          {/* Noise Level */}
-          <div className="filter-group">
-            <label className="filter-label">
-              <span className="filter-label-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                </svg>
-              </span>
-              Noise Tolerance
-            </label>
-            <div className="radio-group">
-              {['Quiet Discussion', 'Normal Conversation', 'Loud / Presentations', 'No Preference'].map(
-                (opt) => (
-                  <label
-                    key={opt}
-                    className={`radio-option ${noiseLevel === opt ? 'selected' : ''}`}
-                  >
-                    <input
-                      type="radio"
-                      name="noiseLevel"
-                      value={opt}
-                      checked={noiseLevel === opt}
-                      onChange={(e) => setNoiseLevel(e.target.value)}
-                    />
-                    <span className="radio-label">{opt}</span>
-                  </label>
-                )
-              )}
-            </div>
-          </div>
-
-          {/* Booking Required */}
+          {/* Date & Time */}
           <div className="filter-group">
             <label className="filter-label">
               <span className="filter-label-icon">
@@ -200,30 +84,42 @@ function GroupStudyPage({ onSubmit, existingFilters }) {
                   <line x1="3" y1="10" x2="21" y2="10" />
                 </svg>
               </span>
-              Room Booking
+              When do you plan to study?
             </label>
-            <div className="radio-group">
-              {['Bookable Room', 'Drop-in / Open Space', 'No Preference'].map(
-                (opt) => (
-                  <label
-                    key={opt}
-                    className={`radio-option ${booking === opt ? 'selected' : ''}`}
-                  >
-                    <input
-                      type="radio"
-                      name="booking"
-                      value={opt}
-                      checked={booking === opt}
-                      onChange={(e) => setBooking(e.target.value)}
-                    />
-                    <span className="radio-label">{opt}</span>
-                  </label>
-                )
+            <div className="datetime-row">
+              <div className="datetime-field">
+                <label className="datetime-sublabel">Date</label>
+                <input
+                  type="date"
+                  className="filter-input"
+                  value={date}
+                  min={today}
+                  onChange={(e) => setDate(e.target.value)}
+                />
+              </div>
+              <div className="datetime-field">
+                <label className="datetime-sublabel">Time</label>
+                <input
+                  type="time"
+                  className="filter-input"
+                  value={time}
+                  onChange={(e) => setTime(e.target.value)}
+                />
+              </div>
+              {(date || time) && (
+                <button
+                  type="button"
+                  className="datetime-clear-btn"
+                  onClick={() => { setDate(''); setTime('') }}
+                >
+                  Clear
+                </button>
               )}
             </div>
+            <p className="filter-hint">Only shows spaces open at the selected date and time.</p>
           </div>
 
-          {/* Preferred Building */}
+          {/* Space Type */}
           <div className="filter-group">
             <label className="filter-label">
               <span className="filter-label-icon">
@@ -241,62 +137,21 @@ function GroupStudyPage({ onSubmit, existingFilters }) {
                   <path d="M8 14h.01" />
                 </svg>
               </span>
-              Preferred Building
-            </label>
-            <div className="select-wrapper">
-              <select
-                className="filter-select"
-                value={building}
-                onChange={(e) => setBuilding(e.target.value)}
-              >
-                <option value="">Any Building</option>
-                <option value="robarts">Robarts Library</option>
-                <option value="gerstein">Gerstein Science Information Centre</option>
-                <option value="bahen">Bahen Centre for Information Technology</option>
-                <option value="myhal">Myhal Centre</option>
-                <option value="sidney-smith">Sidney Smith Hall</option>
-                <option value="hart-house">Hart House</option>
-                <option value="graham">Graham Library</option>
-                <option value="kelly">Kelly Library</option>
-                <option value="ej-pratt">E.J. Pratt Library</option>
-              </select>
-              <svg
-                className="select-arrow"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </div>
-          </div>
-
-          {/* Time of Day */}
-          <div className="filter-group">
-            <label className="filter-label">
-              <span className="filter-label-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12 6 12 12 16 14" />
-                </svg>
-              </span>
-              Preferred Time of Day
+              Space Type
             </label>
             <div className="radio-group">
-              {['Morning', 'Afternoon', 'Evening', 'Late Night'].map((opt) => (
+              {['Room', 'Open Study Space', 'Either Works'].map((opt) => (
                 <label
                   key={opt}
-                  className={`radio-option ${timeOfDay === opt ? 'selected' : ''}`}
+                  className={`radio-option ${spaceType === opt ? 'selected' : ''}`}
+                  onClick={(e) => { e.preventDefault(); setSpaceType(spaceType === opt ? '' : opt) }}
                 >
                   <input
                     type="radio"
-                    name="timeOfDay"
+                    name="spaceType"
                     value={opt}
-                    checked={timeOfDay === opt}
-                    onChange={(e) => setTimeOfDay(e.target.value)}
+                    checked={spaceType === opt}
+                    onChange={() => {}}
                   />
                   <span className="radio-label">{opt}</span>
                 </label>
@@ -304,26 +159,17 @@ function GroupStudyPage({ onSubmit, existingFilters }) {
             </div>
           </div>
 
-          {/* Accessibility */}
+          {/* Accessible Seating */}
           <div className="filter-group">
             <label className="checkbox-option">
               <input
                 type="checkbox"
-                checked={accessibility}
-                onChange={(e) => setAccessibility(e.target.checked)}
+                checked={accessibleSeating}
+                onChange={(e) => setAccessibleSeating(e.target.checked)}
               />
               <span className="checkbox-custom">
-                {accessibility && (
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
+                {accessibleSeating && (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 )}
@@ -338,9 +184,249 @@ function GroupStudyPage({ onSubmit, existingFilters }) {
                     <path d="M9 17l3-5 3 5" />
                   </svg>
                 </span>
-                Wheelchair accessible space required
+                Accessible seating
               </span>
             </label>
+          </div>
+
+          {/* Monitor Available */}
+          <div className="filter-group">
+            <label className="checkbox-option">
+              <input
+                type="checkbox"
+                checked={monitorAvailable}
+                onChange={(e) => setMonitorAvailable(e.target.checked)}
+              />
+              <span className="checkbox-custom">
+                {monitorAvailable && (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                )}
+              </span>
+              <span className="checkbox-label">
+                <span className="filter-label-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                    <line x1="8" y1="21" x2="16" y2="21" />
+                    <line x1="12" y1="17" x2="12" y2="21" />
+                  </svg>
+                </span>
+                Monitor available
+              </span>
+            </label>
+          </div>
+
+          {/* White/Chalk Board */}
+          <div className="filter-group">
+            <label className="checkbox-option">
+              <input
+                type="checkbox"
+                checked={whiteChalkBoard}
+                onChange={(e) => setWhiteChalkBoard(e.target.checked)}
+              />
+              <span className="checkbox-custom">
+                {whiteChalkBoard && (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                )}
+              </span>
+              <span className="checkbox-label">
+                <span className="filter-label-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M2 3h20v14H2z" />
+                    <line x1="8" y1="21" x2="16" y2="21" />
+                    <line x1="12" y1="17" x2="12" y2="21" />
+                  </svg>
+                </span>
+                White/chalk board available
+              </span>
+            </label>
+          </div>
+
+          {/* Printers Nearby */}
+          <div className="filter-group">
+            <label className="checkbox-option">
+              <input
+                type="checkbox"
+                checked={printersNearby}
+                onChange={(e) => setPrintersNearby(e.target.checked)}
+              />
+              <span className="checkbox-custom">
+                {printersNearby && (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                )}
+              </span>
+              <span className="checkbox-label">
+                <span className="filter-label-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="6 9 6 2 18 2 18 9" />
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                    <rect x="6" y="14" width="12" height="8" />
+                  </svg>
+                </span>
+                Printers nearby
+              </span>
+            </label>
+          </div>
+
+          {/* Dimmable Lighting */}
+          <div className="filter-group">
+            <label className="checkbox-option">
+              <input
+                type="checkbox"
+                checked={dimmableLighting}
+                onChange={(e) => setDimmableLighting(e.target.checked)}
+              />
+              <span className="checkbox-custom">
+                {dimmableLighting && (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                )}
+              </span>
+              <span className="checkbox-label">
+                <span className="filter-label-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M9 18h6" />
+                    <path d="M10 22h4" />
+                    <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" />
+                  </svg>
+                </span>
+                Dimmable lighting
+              </span>
+            </label>
+          </div>
+
+          {/* Natural Light */}
+          <div className="filter-group">
+            <label className="checkbox-option">
+              <input
+                type="checkbox"
+                checked={naturalLight}
+                onChange={(e) => setNaturalLight(e.target.checked)}
+              />
+              <span className="checkbox-custom">
+                {naturalLight && (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                )}
+              </span>
+              <span className="checkbox-label">
+                <span className="filter-label-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="5" />
+                    <line x1="12" y1="1" x2="12" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="23" />
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                    <line x1="1" y1="12" x2="3" y2="12" />
+                    <line x1="21" y1="12" x2="23" y2="12" />
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                  </svg>
+                </span>
+                Natural light
+              </span>
+            </label>
+          </div>
+
+          {/* Food Available Nearby */}
+          <div className="filter-group">
+            <label className="checkbox-option">
+              <input
+                type="checkbox"
+                checked={foodNearby}
+                onChange={(e) => setFoodNearby(e.target.checked)}
+              />
+              <span className="checkbox-custom">
+                {foodNearby && (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                )}
+              </span>
+              <span className="checkbox-label">
+                <span className="filter-label-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+                    <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                    <line x1="6" y1="1" x2="6" y2="4" />
+                    <line x1="10" y1="1" x2="10" y2="4" />
+                    <line x1="14" y1="1" x2="14" y2="4" />
+                  </svg>
+                </span>
+                Food available nearby
+              </span>
+            </label>
+          </div>
+
+          {/* Plug Points Available */}
+          <div className="filter-group">
+            <label className="checkbox-option">
+              <input
+                type="checkbox"
+                checked={plugPoints}
+                onChange={(e) => setPlugPoints(e.target.checked)}
+              />
+              <span className="checkbox-custom">
+                {plugPoints && (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                )}
+              </span>
+              <span className="checkbox-label">
+                <span className="filter-label-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                  </svg>
+                </span>
+                Plug points available
+              </span>
+            </label>
+          </div>
+
+          {/* Capacity Dropdown */}
+          <div className="filter-group">
+            <label className="filter-label">
+              <span className="filter-label-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </span>
+              Capacity
+            </label>
+            <div className="select-wrapper">
+              <select
+                className="filter-select"
+                value={capacity}
+                onChange={(e) => setCapacity(e.target.value)}
+              >
+                <option value="">Any capacity</option>
+                {CAPACITY_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt}>{opt} people</option>
+                ))}
+              </select>
+              <svg
+                className="select-arrow"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
           </div>
 
           {/* Submit Button */}
