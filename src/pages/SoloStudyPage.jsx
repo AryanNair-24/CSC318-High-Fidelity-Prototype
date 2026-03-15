@@ -61,7 +61,13 @@ function SoloStudyPage({ onSubmit, existingFilters }) {
           {/* Noise Level */}
           <div className="filter-group">
             <label className="filter-label">
-              <span className="filter-label-icon">🔇</span>
+              <span className="filter-label-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <line x1="23" y1="9" x2="17" y2="15" />
+                  <line x1="17" y1="9" x2="23" y2="15" />
+                </svg>
+              </span>
               Noise Level
             </label>
             <div className="radio-group">
@@ -86,7 +92,11 @@ function SoloStudyPage({ onSubmit, existingFilters }) {
           {/* Outlet Availability */}
           <div className="filter-group">
             <label className="filter-label">
-              <span className="filter-label-icon">🔌</span>
+              <span className="filter-label-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+              </span>
               Outlet Availability
             </label>
             <div className="radio-group">
@@ -111,7 +121,19 @@ function SoloStudyPage({ onSubmit, existingFilters }) {
           {/* Lighting */}
           <div className="filter-group">
             <label className="filter-label">
-              <span className="filter-label-icon">💡</span>
+              <span className="filter-label-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="5" />
+                  <line x1="12" y1="1" x2="12" y2="3" />
+                  <line x1="12" y1="21" x2="12" y2="23" />
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                  <line x1="1" y1="12" x2="3" y2="12" />
+                  <line x1="21" y1="12" x2="23" y2="12" />
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+              </span>
               Lighting Preference
             </label>
             <div className="radio-group">
@@ -138,7 +160,14 @@ function SoloStudyPage({ onSubmit, existingFilters }) {
           {/* Seating Type */}
           <div className="filter-group">
             <label className="filter-label">
-              <span className="filter-label-icon">🪑</span>
+              <span className="filter-label-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" />
+                  <path d="M3 11v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H7v-2a2 2 0 0 0-4 0Z" />
+                  <path d="M5 18v2" />
+                  <path d="M19 18v2" />
+                </svg>
+              </span>
               Seating Type
             </label>
             <div className="radio-group">
@@ -165,7 +194,21 @@ function SoloStudyPage({ onSubmit, existingFilters }) {
           {/* Preferred Building */}
           <div className="filter-group">
             <label className="filter-label">
-              <span className="filter-label-icon">🏛️</span>
+              <span className="filter-label-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="4" y="2" width="16" height="20" rx="2" />
+                  <path d="M9 22v-4h6v4" />
+                  <path d="M8 6h.01" />
+                  <path d="M16 6h.01" />
+                  <path d="M12 6h.01" />
+                  <path d="M12 10h.01" />
+                  <path d="M12 14h.01" />
+                  <path d="M16 10h.01" />
+                  <path d="M16 14h.01" />
+                  <path d="M8 10h.01" />
+                  <path d="M8 14h.01" />
+                </svg>
+              </span>
               Preferred Building
             </label>
             <div className="select-wrapper">
@@ -202,7 +245,12 @@ function SoloStudyPage({ onSubmit, existingFilters }) {
           {/* Time of Day */}
           <div className="filter-group">
             <label className="filter-label">
-              <span className="filter-label-icon">🕐</span>
+              <span className="filter-label-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </span>
               Preferred Time of Day
             </label>
             <div className="radio-group">
@@ -249,7 +297,15 @@ function SoloStudyPage({ onSubmit, existingFilters }) {
                 )}
               </span>
               <span className="checkbox-label">
-                <span className="filter-label-icon">♿</span>
+                <span className="filter-label-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <circle cx="12" cy="7" r="1.5" fill="currentColor" stroke="none" />
+                    <path d="M9 12h6" />
+                    <path d="M12 12v5" />
+                    <path d="M9 17l3-5 3 5" />
+                  </svg>
+                </span>
                 Wheelchair accessible space required
               </span>
             </label>

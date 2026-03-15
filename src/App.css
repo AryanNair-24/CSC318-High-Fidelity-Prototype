@@ -42,7 +42,10 @@
 }
 
 .logo-icon {
-  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  color: #002a5c;
+  flex-shrink: 0;
 }
 
 .login-btn {
@@ -354,7 +357,10 @@
 }
 
 .filter-label-icon {
-  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  color: #3a7bd5;
+  flex-shrink: 0;
 }
 
 /* Radio Group */
@@ -587,7 +593,17 @@
 }
 
 .section-icon {
-  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.solo-section-icon {
+  color: #3a7bd5;
+}
+
+.group-section-icon {
+  color: #00b894;
 }
 
 .section-count {
@@ -684,6 +700,9 @@
 }
 
 .space-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 0.76rem;
   font-weight: 500;
   padding: 4px 10px;
@@ -691,6 +710,11 @@
   color: #4b5563;
   border-radius: 6px;
   border: 1px solid #e8ecf1;
+}
+
+.space-tag svg {
+  flex-shrink: 0;
+  color: #6b7280;
 }
 
 .space-times {
@@ -811,50 +835,6 @@
   color: #fff;
 }
 
-.uoft-libraries-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.84rem;
-  color: #3a7bd5;
-  text-decoration: none;
-  font-weight: 500;
-  transition: color 0.2s;
-  width: fit-content;
-}
-
-.uoft-libraries-link:hover {
-  color: #1e5bb0;
-  text-decoration: underline;
-}
-
-/* Inline Book Button on Space Cards */
-.book-btn-inline {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 12px;
-  padding: 8px 14px;
-  background: #eef4ff;
-  border: 1px solid #c7d2fe;
-  border-radius: 8px;
-  color: #3a7bd5;
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  width: fit-content;
-  font-family: inherit;
-}
-
-.book-btn-inline:hover {
-  background: #3a7bd5;
-  border-color: #3a7bd5;
-  color: #fff;
-  transform: translateY(-1px);
-  box-shadow: 0 3px 10px rgba(58, 123, 213, 0.25);
-}
-
 /* UofT Libraries Banner on All Results Page */
 .uoft-libraries-banner {
   display: flex;
@@ -903,8 +883,11 @@
 }
 
 .no-results-icon {
-  font-size: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 16px;
+  color: #9ca3af;
 }
 
 .no-results h3 {
