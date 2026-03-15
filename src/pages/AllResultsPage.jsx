@@ -46,6 +46,14 @@ function AllResultsPage({ soloFilters, groupFilters, soloSubmitted, groupSubmitt
     )
   }
 
+  // Tag renderer
+  const renderTag = (label, icon) => (
+    <span className="space-tag">
+      {icon}
+      {label}
+    </span>
+  )
+
   return (
     <div className="filter-page">
       <header className="header">
@@ -110,11 +118,11 @@ function AllResultsPage({ soloFilters, groupFilters, soloSubmitted, groupSubmitt
           </div>
           <div className="summary-stat">
             <span className="summary-number solo-color">{soloCount}</span>
-            <span className="summary-label">Solo Spaces</span>
+            <span className="summary-label">Solo</span>
           </div>
           <div className="summary-stat">
             <span className="summary-number group-color">{groupCount}</span>
-            <span className="summary-label">Group Spaces</span>
+            <span className="summary-label">Group</span>
           </div>
         </div>
 
@@ -122,7 +130,7 @@ function AllResultsPage({ soloFilters, groupFilters, soloSubmitted, groupSubmitt
         {allSpaces.length > 0 ? (
           <div className="spaces-grid">
             {allSpaces.map((space) => (
-              <div key={space.id} className="space-card">
+              <div key={space.id} className={`space-card ${space.type === 'solo' ? 'space-card-solo' : 'space-card-group'}`}>
                 <Link to={`/building/${space.buildingId}`} className="space-card-link-area">
                   <div className="space-card-header">
                     <h3 className="space-name">{space.name}</h3>
@@ -154,65 +162,12 @@ function AllResultsPage({ soloFilters, groupFilters, soloSubmitted, groupSubmitt
                     <span className="space-tag">{space.spaceType}</span>
                     {space.type === 'solo' && <span className="space-tag">{space.noiseLevel}</span>}
                     {space.type === 'group' && <span className="space-tag">Capacity: {space.capacity}</span>}
-                    {space.plugPoints && (
-                      <span className="space-tag">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                        </svg>
-                        Plug Points
-                      </span>
-                    )}
-                    {space.naturalLight && (
-                      <span className="space-tag">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <circle cx="12" cy="12" r="5" />
-                          <line x1="12" y1="1" x2="12" y2="3" />
-                          <line x1="12" y1="21" x2="12" y2="23" />
-                        </svg>
-                        Natural Light
-                      </span>
-                    )}
-                    {space.monitorAvailable && (
-                      <span className="space-tag">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-                          <line x1="8" y1="21" x2="16" y2="21" />
-                          <line x1="12" y1="17" x2="12" y2="21" />
-                        </svg>
-                        Monitor
-                      </span>
-                    )}
-                    {space.whiteChalkBoard && (
-                      <span className="space-tag">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M2 3h20v14H2z" />
-                          <line x1="8" y1="21" x2="16" y2="21" />
-                          <line x1="12" y1="17" x2="12" y2="21" />
-                        </svg>
-                        Board
-                      </span>
-                    )}
-                    {space.foodNearby && (
-                      <span className="space-tag">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
-                          <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
-                        </svg>
-                        Food
-                      </span>
-                    )}
-                    {space.accessibleSeating && (
-                      <span className="space-tag">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <circle cx="12" cy="12" r="10" />
-                          <circle cx="12" cy="7" r="1.5" fill="currentColor" stroke="none" />
-                          <path d="M9 12h6" />
-                          <path d="M12 12v5" />
-                          <path d="M9 17l3-5 3 5" />
-                        </svg>
-                        Accessible
-                      </span>
-                    )}
+                    {space.plugPoints && renderTag('Plug Points', <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>)}
+                    {space.naturalLight && renderTag('Natural Light', <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /></svg>)}
+                    {space.monitorAvailable && renderTag('Monitor', <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>)}
+                    {space.whiteChalkBoard && renderTag('Board', <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h20v14H2z" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>)}
+                    {space.foodNearby && renderTag('Food', <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1" /><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" /></svg>)}
+                    {space.accessibleSeating && renderTag('Accessible', <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="7" r="1.5" fill="currentColor" stroke="none" /><path d="M9 12h6" /><path d="M12 12v5" /><path d="M9 17l3-5 3 5" /></svg>)}
                   </div>
                 </Link>
               </div>
