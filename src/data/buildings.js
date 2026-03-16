@@ -1,6 +1,6 @@
 // Study space data for U of T St. George campus buildings
 // Attributes match the low-fidelity prototype filters
-// Includes structured hours, busyness indicators, and nearby cafés
+// Includes structured hours, busyness indicators, access types, and nearby cafés
 
 const buildings = [
   {
@@ -38,6 +38,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Moderate',
         freeSpots: 12,
+        accessType: 'Open to All',
       },
       {
         id: 'robarts-solo-2',
@@ -54,6 +55,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Busy at Peak Hours',
         freeSpots: 8,
+        accessType: 'Open to All',
       },
       {
         id: 'robarts-solo-3',
@@ -70,6 +72,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Usually Quiet',
         freeSpots: 4,
+        accessType: 'Bookable',
       },
     ],
     groupSpaces: [
@@ -88,6 +91,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Busy at Peak Hours',
         freeSpots: 3,
+        accessType: 'Bookable',
       },
       {
         id: 'robarts-group-2',
@@ -104,6 +108,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Moderate',
         freeSpots: 2,
+        accessType: 'Bookable',
       },
       {
         id: 'robarts-group-3',
@@ -120,6 +125,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Usually Quiet',
         freeSpots: 1,
+        accessType: 'Bookable',
       },
     ],
   },
@@ -158,6 +164,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Busy at Peak Hours',
         freeSpots: 15,
+        accessType: 'Open to All',
       },
       {
         id: 'gerstein-solo-2',
@@ -174,6 +181,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Usually Quiet',
         freeSpots: 6,
+        accessType: 'Open to All',
       },
     ],
     groupSpaces: [
@@ -192,6 +200,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Moderate',
         freeSpots: 2,
+        accessType: 'Bookable',
       },
       {
         id: 'gerstein-group-2',
@@ -208,6 +217,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Busy at Peak Hours',
         freeSpots: 5,
+        accessType: 'Open to All',
       },
     ],
   },
@@ -246,6 +256,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Busy at Peak Hours',
         freeSpots: 10,
+        accessType: 'Open to All',
       },
       {
         id: 'bahen-solo-2',
@@ -262,6 +273,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Moderate',
         freeSpots: 7,
+        accessType: 'Open to All',
       },
     ],
     groupSpaces: [
@@ -280,6 +292,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Usually Quiet',
         freeSpots: 1,
+        accessType: 'Requires Affiliation',
       },
       {
         id: 'bahen-group-2',
@@ -296,6 +309,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Moderate',
         freeSpots: 4,
+        accessType: 'Open to All',
       },
       {
         id: 'bahen-group-3',
@@ -312,6 +326,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Usually Quiet',
         freeSpots: 1,
+        accessType: 'Requires Affiliation',
       },
     ],
   },
@@ -350,6 +365,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Moderate',
         freeSpots: 5,
+        accessType: 'Open to All',
       },
       {
         id: 'myhal-solo-2',
@@ -366,6 +382,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Usually Quiet',
         freeSpots: 3,
+        accessType: 'Open to All',
       },
     ],
     groupSpaces: [
@@ -384,6 +401,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Moderate',
         freeSpots: 2,
+        accessType: 'Requires Affiliation',
       },
       {
         id: 'myhal-group-2',
@@ -400,6 +418,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Busy at Peak Hours',
         freeSpots: 6,
+        accessType: 'Open to All',
       },
     ],
   },
@@ -438,6 +457,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Busy at Peak Hours',
         freeSpots: 9,
+        accessType: 'Open to All',
       },
       {
         id: 'ss-solo-2',
@@ -454,6 +474,7 @@ const buildings = [
         plugPoints: false,
         busyness: 'Usually Quiet',
         freeSpots: 5,
+        accessType: 'Open to All',
       },
     ],
     groupSpaces: [
@@ -472,6 +493,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Moderate',
         freeSpots: 3,
+        accessType: 'Open to All',
       },
     ],
   },
@@ -510,6 +532,7 @@ const buildings = [
         plugPoints: false,
         busyness: 'Usually Quiet',
         freeSpots: 6,
+        accessType: 'Open to All',
       },
       {
         id: 'hh-solo-2',
@@ -526,6 +549,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Moderate',
         freeSpots: 4,
+        accessType: 'Open to All',
       },
     ],
     groupSpaces: [
@@ -544,6 +568,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Moderate',
         freeSpots: 2,
+        accessType: 'Bookable',
       },
       {
         id: 'hh-group-2',
@@ -560,6 +585,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Usually Quiet',
         freeSpots: 1,
+        accessType: 'Bookable',
       },
     ],
   },
@@ -598,6 +624,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Usually Quiet',
         freeSpots: 8,
+        accessType: 'Open to All',
       },
     ],
     groupSpaces: [
@@ -616,6 +643,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Moderate',
         freeSpots: 2,
+        accessType: 'Open to All',
       },
     ],
   },
@@ -654,6 +682,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Usually Quiet',
         freeSpots: 10,
+        accessType: 'Open to All',
       },
     ],
     groupSpaces: [
@@ -672,6 +701,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Usually Quiet',
         freeSpots: 3,
+        accessType: 'Open to All',
       },
     ],
   },
@@ -710,6 +740,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Usually Quiet',
         freeSpots: 7,
+        accessType: 'Open to All',
       },
       {
         id: 'ejp-solo-2',
@@ -726,6 +757,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Moderate',
         freeSpots: 5,
+        accessType: 'Open to All',
       },
     ],
     groupSpaces: [
@@ -744,6 +776,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Moderate',
         freeSpots: 2,
+        accessType: 'Bookable',
       },
       {
         id: 'ejp-group-2',
@@ -760,6 +793,7 @@ const buildings = [
         plugPoints: true,
         busyness: 'Usually Quiet',
         freeSpots: 1,
+        accessType: 'Bookable',
       },
     ],
   },

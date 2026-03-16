@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import buildings from '../data/buildings'
 
@@ -5,6 +6,7 @@ import buildings from '../data/buildings'
 function BuildingDetailPage({ soloFilters, groupFilters }) {
   const { buildingId } = useParams()
   const building = buildings.find((b) => b.id === buildingId)
+  const [shareToast, setShareToast] = useState(false)
 
   if (!building) {
     return (
@@ -27,6 +29,28 @@ function BuildingDetailPage({ soloFilters, groupFilters }) {
     )
   }
 
+  // Share handler
+  const handleShare = async () => {
+    const shareUrl = window.location.href
+    const shareData = {
+      title: `${building.name} — UofT Study Finder`,
+      text: `Check out study spaces at ${building.name}!`,
+      url: shareUrl,
+    }
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData)
+      } else {
+        await navigator.clipboard.writeText(shareUrl)
+        setShareToast(true)
+        setTimeout(() => setShareToast(false), 2500)
+      }
+    } catch {
+      // User cancelled share or clipboard failed — do nothing
+    }
+  }
+
   // Busyness badge helper
   const renderBusynessBadge = (busyness) => {
     let className = 'busyness-badge '
@@ -43,6 +67,30 @@ function BuildingDetailPage({ soloFilters, groupFilters }) {
           <path d="M16 3.13a4 4 0 0 1 0 7.75" />
         </svg>
         {busyness}
+      </span>
+    )
+  }
+
+  // Access type badge helper
+  const renderAccessBadge = (accessType) => {
+    let className = 'access-badge '
+    if (accessType === 'Open to All') className += 'access-open'
+    else if (accessType === 'Bookable') className += 'access-bookable'
+    else if (accessType === 'Requires Affiliation') className += 'access-restricted'
+
+    let icon
+    if (accessType === 'Open to All') {
+      icon = <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+    } else if (accessType === 'Bookable') {
+      icon = <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
+    } else {
+      icon = <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+    }
+
+    return (
+      <span className={className}>
+        {icon}
+        {accessType}
       </span>
     )
   }
@@ -103,7 +151,29 @@ function BuildingDetailPage({ soloFilters, groupFilters }) {
           </Link>
           <h1 className="page-title">{building.name}</h1>
         </div>
+        <div className="header-right">
+          <button className="share-btn" onClick={handleShare}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            Share
+          </button>
+        </div>
       </header>
+
+      {/* Share Toast */}
+      {shareToast && (
+        <div className="share-toast">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          Link copied to clipboard — share it with friends!
+        </div>
+      )}
 
       <main className="building-detail-content">
         {/* Building Info */}
@@ -192,6 +262,7 @@ function BuildingDetailPage({ soloFilters, groupFilters }) {
                   </div>
                   <div className="space-card-meta">
                     {renderBusynessBadge(space.busyness)}
+                    {renderAccessBadge(space.accessType)}
                   </div>
                   {renderSoloTags(space)}
                 </div>
@@ -228,6 +299,7 @@ function BuildingDetailPage({ soloFilters, groupFilters }) {
                   </div>
                   <div className="space-card-meta">
                     {renderBusynessBadge(space.busyness)}
+                    {renderAccessBadge(space.accessType)}
                   </div>
                   {renderGroupTags(space)}
                 </div>

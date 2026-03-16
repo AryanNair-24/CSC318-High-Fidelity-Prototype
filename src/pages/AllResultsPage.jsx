@@ -1,8 +1,19 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import buildings from '../data/buildings'
 import { filterSoloSpaces, filterGroupSpaces } from '../data/buildings'
 
+const SORT_OPTIONS = [
+  { value: 'availability', label: 'Most Available' },
+  { value: 'busyness', label: 'Least Busy' },
+  { value: 'building', label: 'Building Name' },
+]
+
+const BUSYNESS_ORDER = { 'Usually Quiet': 0, 'Moderate': 1, 'Busy at Peak Hours': 2 }
+
 function AllResultsPage({ soloFilters, groupFilters, soloSubmitted, groupSubmitted }) {
+  const [sortBy, setSortBy] = useState('availability')
+
   // Build a flat list of all matching spaces
   const allSpaces = []
 
@@ -20,6 +31,14 @@ function AllResultsPage({ soloFilters, groupFilters, soloSubmitted, groupSubmitt
     groupSpaces.forEach((s) =>
       allSpaces.push({ ...s, buildingId: building.id, buildingName: building.name, hours: building.hours, type: 'group' })
     )
+  })
+
+  // Sort spaces
+  const sortedSpaces = [...allSpaces].sort((a, b) => {
+    if (sortBy === 'availability') return b.freeSpots - a.freeSpots
+    if (sortBy === 'busyness') return (BUSYNESS_ORDER[a.busyness] ?? 1) - (BUSYNESS_ORDER[b.busyness] ?? 1)
+    if (sortBy === 'building') return a.buildingName.localeCompare(b.buildingName)
+    return 0
   })
 
   const soloCount = allSpaces.filter((s) => s.type === 'solo').length
@@ -42,6 +61,30 @@ function AllResultsPage({ soloFilters, groupFilters, soloSubmitted, groupSubmitt
           <path d="M16 3.13a4 4 0 0 1 0 7.75" />
         </svg>
         {busyness}
+      </span>
+    )
+  }
+
+  // Access type badge helper
+  const renderAccessBadge = (accessType) => {
+    let className = 'access-badge '
+    if (accessType === 'Open to All') className += 'access-open'
+    else if (accessType === 'Bookable') className += 'access-bookable'
+    else if (accessType === 'Requires Affiliation') className += 'access-restricted'
+
+    let icon
+    if (accessType === 'Open to All') {
+      icon = <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+    } else if (accessType === 'Bookable') {
+      icon = <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
+    } else {
+      icon = <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+    }
+
+    return (
+      <span className={className}>
+        {icon}
+        {accessType}
       </span>
     )
   }
@@ -126,10 +169,33 @@ function AllResultsPage({ soloFilters, groupFilters, soloSubmitted, groupSubmitt
           </div>
         </div>
 
+        {/* Sort Controls */}
+        <div className="sort-controls">
+          <label className="sort-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="4" y1="6" x2="14" y2="6" />
+              <line x1="4" y1="12" x2="18" y2="12" />
+              <line x1="4" y1="18" x2="10" y2="18" />
+            </svg>
+            Sort by
+          </label>
+          <div className="sort-options">
+            {SORT_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                className={`sort-option ${sortBy === opt.value ? 'active' : ''}`}
+                onClick={() => setSortBy(opt.value)}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Results List */}
-        {allSpaces.length > 0 ? (
+        {sortedSpaces.length > 0 ? (
           <div className="spaces-grid">
-            {allSpaces.map((space) => (
+            {sortedSpaces.map((space) => (
               <div key={space.id} className={`space-card ${space.type === 'solo' ? 'space-card-solo' : 'space-card-group'}`}>
                 <Link to={`/building/${space.buildingId}`} className="space-card-link-area">
                   <div className="space-card-header">
@@ -147,6 +213,7 @@ function AllResultsPage({ soloFilters, groupFilters, soloSubmitted, groupSubmitt
                   </div>
                   <div className="space-card-meta">
                     {renderBusynessBadge(space.busyness)}
+                    {renderAccessBadge(space.accessType)}
                     <span className="space-hours-tag">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                         <circle cx="12" cy="12" r="10" />
