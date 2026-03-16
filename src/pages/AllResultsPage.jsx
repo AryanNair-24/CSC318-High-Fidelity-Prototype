@@ -41,9 +41,12 @@ function AllResultsPage({ soloFilters, groupFilters, soloSubmitted, groupSubmitt
     return 0
   })
 
-  const soloCount = allSpaces.filter((s) => s.type === 'solo').length
-  const groupCount = allSpaces.filter((s) => s.type === 'group').length
-  const totalFree = allSpaces.reduce((sum, s) => sum + s.freeSpots, 0)
+  const soloSpacesList = allSpaces.filter((s) => s.type === 'solo')
+  const groupSpacesList = allSpaces.filter((s) => s.type === 'group')
+  const soloFreeTotal = soloSpacesList.reduce((sum, s) => sum + s.freeSpots, 0)
+  const groupFreeTotal = groupSpacesList.reduce((sum, s) => sum + s.freeSpots, 0)
+  const totalFree = soloFreeTotal + groupFreeTotal
+  const buildingCount = new Set(allSpaces.map((s) => s.buildingId)).size
 
   // Busyness badge helper
   const renderBusynessBadge = (busyness) => {
@@ -152,20 +155,20 @@ function AllResultsPage({ soloFilters, groupFilters, soloSubmitted, groupSubmitt
         {/* Summary Stats */}
         <div className="results-summary">
           <div className="summary-stat">
-            <span className="summary-number">{allSpaces.length}</span>
-            <span className="summary-label">Total Spaces</span>
+            <span className="summary-number">{buildingCount}</span>
+            <span className="summary-label">Buildings</span>
           </div>
           <div className="summary-stat">
             <span className="summary-number">{totalFree}</span>
-            <span className="summary-label">Free Spots</span>
+            <span className="summary-label">Available Spots</span>
           </div>
           <div className="summary-stat">
-            <span className="summary-number solo-color">{soloCount}</span>
-            <span className="summary-label">Solo</span>
+            <span className="summary-number solo-color">{soloFreeTotal}</span>
+            <span className="summary-label">Solo Spots</span>
           </div>
           <div className="summary-stat">
-            <span className="summary-number group-color">{groupCount}</span>
-            <span className="summary-label">Group</span>
+            <span className="summary-number group-color">{groupFreeTotal}</span>
+            <span className="summary-label">Group Spots</span>
           </div>
         </div>
 

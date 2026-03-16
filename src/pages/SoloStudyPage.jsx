@@ -7,7 +7,8 @@ function SoloStudyPage({ onSubmit, existingFilters }) {
   const navigate = useNavigate()
 
   const [date, setDate] = useState(existingFilters?.date || '')
-  const [time, setTime] = useState(existingFilters?.time || '')
+  const [startTime, setStartTime] = useState(existingFilters?.startTime || '')
+  const [endTime, setEndTime] = useState(existingFilters?.endTime || '')
   const [spaceType, setSpaceType] = useState(existingFilters?.spaceType || '')
   const [accessibleSeating, setAccessibleSeating] = useState(existingFilters?.accessibleSeating || false)
   const [monitorAvailable, setMonitorAvailable] = useState(existingFilters?.monitorAvailable || false)
@@ -17,13 +18,15 @@ function SoloStudyPage({ onSubmit, existingFilters }) {
   const [naturalLight, setNaturalLight] = useState(existingFilters?.naturalLight || false)
   const [foodNearby, setFoodNearby] = useState(existingFilters?.foodNearby || false)
   const [plugPoints, setPlugPoints] = useState(existingFilters?.plugPoints || false)
-  const [noiseLevel, setNoiseLevel] = useState(existingFilters?.noiseLevel || '')
+  const [noiseLevelEnabled, setNoiseLevelEnabled] = useState(existingFilters?.noiseLevel ? true : false)
+  const [noiseLevel, setNoiseLevel] = useState(existingFilters?.noiseLevel || 'Quiet')
 
   const handleSubmit = (e) => {
     e.preventDefault()
     onSubmit({
       date,
-      time,
+      startTime,
+      endTime,
       spaceType,
       accessibleSeating,
       monitorAvailable,
@@ -33,12 +36,12 @@ function SoloStudyPage({ onSubmit, existingFilters }) {
       naturalLight,
       foodNearby,
       plugPoints,
-      noiseLevel,
+      noiseLevel: noiseLevelEnabled ? noiseLevel : '',
     })
     navigate('/')
   }
 
-  const noiseLevelIdx = noiseLevel ? NOISE_LEVELS.indexOf(noiseLevel) : -1
+  const noiseLevelIdx = NOISE_LEVELS.indexOf(noiseLevel)
 
   // Get today's date in YYYY-MM-DD format for min attribute
   const today = new Date().toISOString().split('T')[0]
@@ -77,7 +80,7 @@ function SoloStudyPage({ onSubmit, existingFilters }) {
             that matter most to you.
           </p>
 
-          {/* Date & Time */}
+          {/* Date & Time Slot */}
           <div className="filter-section-card">
             <div className="filter-group">
               <label className="filter-label">
@@ -103,25 +106,34 @@ function SoloStudyPage({ onSubmit, existingFilters }) {
                   />
                 </div>
                 <div className="datetime-field">
-                  <label className="datetime-sublabel">Time</label>
+                  <label className="datetime-sublabel">Start Time</label>
                   <input
                     type="time"
                     className="filter-input"
-                    value={time}
-                    onChange={(e) => setTime(e.target.value)}
+                    value={startTime}
+                    onChange={(e) => setStartTime(e.target.value)}
                   />
                 </div>
-                {(date || time) && (
+                <div className="datetime-field">
+                  <label className="datetime-sublabel">End Time</label>
+                  <input
+                    type="time"
+                    className="filter-input"
+                    value={endTime}
+                    onChange={(e) => setEndTime(e.target.value)}
+                  />
+                </div>
+                {(date || startTime || endTime) && (
                   <button
                     type="button"
                     className="datetime-clear-btn"
-                    onClick={() => { setDate(''); setTime('') }}
+                    onClick={() => { setDate(''); setStartTime(''); setEndTime('') }}
                   >
                     Clear
                   </button>
                 )}
               </div>
-              <p className="filter-hint">Only shows spaces open at the selected date and time.</p>
+              <p className="filter-hint">Only shows spaces open during the selected time slot.</p>
             </div>
           </div>
 
@@ -202,7 +214,7 @@ function SoloStudyPage({ onSubmit, existingFilters }) {
             </div>
           </div>
 
-          {/* Noise Level Slider */}
+          {/* Noise Level Slider with Enable Checkbox */}
           <div className="filter-section-card">
             <div className="filter-group">
               <label className="filter-label">
@@ -214,32 +226,39 @@ function SoloStudyPage({ onSubmit, existingFilters }) {
                   </svg>
                 </span>
                 Noise Level
-                {noiseLevel && (
-                  <button
-                    type="button"
-                    className="slider-reset-btn"
-                    onClick={() => setNoiseLevel('')}
-                  >
-                    Reset
-                  </button>
-                )}
               </label>
-              <div className="noise-slider-container">
+              <label className="checkbox-option noise-enable-checkbox">
+                <input
+                  type="checkbox"
+                  checked={noiseLevelEnabled}
+                  onChange={(e) => setNoiseLevelEnabled(e.target.checked)}
+                />
+                <span className="checkbox-custom">
+                  {noiseLevelEnabled && (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  )}
+                </span>
+                <span className="checkbox-label">Filter by noise level</span>
+              </label>
+              <div className={`noise-slider-container ${!noiseLevelEnabled ? 'noise-disabled' : ''}`}>
                 <input
                   type="range"
                   min="0"
                   max="2"
                   step="1"
                   value={noiseLevelIdx >= 0 ? noiseLevelIdx : 0}
-                  className={`noise-slider ${noiseLevel ? 'active' : 'inactive'}`}
+                  className={`noise-slider ${noiseLevelEnabled ? 'active' : 'inactive'}`}
+                  disabled={!noiseLevelEnabled}
                   onChange={(e) => setNoiseLevel(NOISE_LEVELS[parseInt(e.target.value)])}
                 />
                 <div className="noise-slider-labels">
                   {NOISE_LEVELS.map((level) => (
                     <span
                       key={level}
-                      className={`noise-slider-label ${noiseLevel === level ? 'active-label' : ''}`}
-                      onClick={() => setNoiseLevel(noiseLevel === level ? '' : level)}
+                      className={`noise-slider-label ${noiseLevelEnabled && noiseLevel === level ? 'active-label' : ''} ${!noiseLevelEnabled ? 'disabled-label' : ''}`}
+                      onClick={() => { if (noiseLevelEnabled) setNoiseLevel(level) }}
                     >
                       {level}
                     </span>

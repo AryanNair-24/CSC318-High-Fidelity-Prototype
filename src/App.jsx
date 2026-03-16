@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
+import { ThemeProvider } from './context/ThemeContext'
 import HomePage from './pages/HomePage'
 import SoloStudyPage from './pages/SoloStudyPage'
 import GroupStudyPage from './pages/GroupStudyPage'
@@ -112,9 +113,11 @@ function AppContent() {
 
 function App() {
   return (
-    <AuthProvider>
-      <AppContent />
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <AppContent />
+      </AuthProvider>
+    </ThemeProvider>
   )
 }
 

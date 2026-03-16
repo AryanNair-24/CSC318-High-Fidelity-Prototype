@@ -7,7 +7,8 @@ function GroupStudyPage({ onSubmit, existingFilters }) {
   const navigate = useNavigate()
 
   const [date, setDate] = useState(existingFilters?.date || '')
-  const [time, setTime] = useState(existingFilters?.time || '')
+  const [startTime, setStartTime] = useState(existingFilters?.startTime || '')
+  const [endTime, setEndTime] = useState(existingFilters?.endTime || '')
   const [spaceType, setSpaceType] = useState(existingFilters?.spaceType || '')
   const [accessibleSeating, setAccessibleSeating] = useState(existingFilters?.accessibleSeating || false)
   const [monitorAvailable, setMonitorAvailable] = useState(existingFilters?.monitorAvailable || false)
@@ -23,7 +24,8 @@ function GroupStudyPage({ onSubmit, existingFilters }) {
     e.preventDefault()
     onSubmit({
       date,
-      time,
+      startTime,
+      endTime,
       spaceType,
       accessibleSeating,
       monitorAvailable,
@@ -75,7 +77,7 @@ function GroupStudyPage({ onSubmit, existingFilters }) {
             Select the preferences that match your needs.
           </p>
 
-          {/* Date & Time */}
+          {/* Date & Time Slot */}
           <div className="filter-section-card">
             <div className="filter-group">
               <label className="filter-label">
@@ -101,25 +103,34 @@ function GroupStudyPage({ onSubmit, existingFilters }) {
                   />
                 </div>
                 <div className="datetime-field">
-                  <label className="datetime-sublabel">Time</label>
+                  <label className="datetime-sublabel">Start Time</label>
                   <input
                     type="time"
                     className="filter-input"
-                    value={time}
-                    onChange={(e) => setTime(e.target.value)}
+                    value={startTime}
+                    onChange={(e) => setStartTime(e.target.value)}
                   />
                 </div>
-                {(date || time) && (
+                <div className="datetime-field">
+                  <label className="datetime-sublabel">End Time</label>
+                  <input
+                    type="time"
+                    className="filter-input"
+                    value={endTime}
+                    onChange={(e) => setEndTime(e.target.value)}
+                  />
+                </div>
+                {(date || startTime || endTime) && (
                   <button
                     type="button"
                     className="datetime-clear-btn"
-                    onClick={() => { setDate(''); setTime('') }}
+                    onClick={() => { setDate(''); setStartTime(''); setEndTime('') }}
                   >
                     Clear
                   </button>
                 )}
               </div>
-              <p className="filter-hint">Only shows spaces open at the selected date and time.</p>
+              <p className="filter-hint">Only shows spaces open during the selected time slot.</p>
             </div>
           </div>
 

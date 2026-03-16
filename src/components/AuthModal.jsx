@@ -93,7 +93,7 @@ function AuthModal({ isOpen, onClose, onLoginSuccess }) {
               <circle cx="12" cy="10" r="3" />
             </svg>
           </div>
-          <span className="auth-brand-name">UofT Study Finder</span>
+          <span className="auth-brand-name">Study-O</span>
         </div>
 
         {/* Tab Switcher */}

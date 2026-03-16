@@ -1,6 +1,6 @@
 // Study space data for U of T St. George campus buildings
 // Attributes match the low-fidelity prototype filters
-// Includes structured hours, busyness indicators, access types, and nearby cafés
+// Includes structured hours, busyness indicators, and access types
 
 const buildings = [
   {
@@ -801,50 +801,6 @@ const buildings = [
 
 export default buildings
 
-// Nearby cafés / off-campus study-friendly establishments (G1 R4, Req 5)
-export const nearbyCafes = [
-  {
-    id: 'starbucks-st-george',
-    name: 'Starbucks',
-    address: '102 Bloor St W',
-    lat: 43.6683,
-    lng: -79.3993,
-    hours: 'Mon–Fri: 6 AM – 9 PM | Sat–Sun: 7 AM – 8 PM',
-    description: 'Popular chain café with Wi-Fi, outlets, and a quiet upstairs seating area.',
-    type: 'cafe',
-  },
-  {
-    id: 'second-cup-bloor',
-    name: 'Second Cup',
-    address: '77 Bloor St W',
-    lat: 43.6688,
-    lng: -79.3960,
-    hours: 'Mon–Fri: 6:30 AM – 8 PM | Sat–Sun: 8 AM – 7 PM',
-    description: 'Cozy Canadian café with comfortable seating and reliable Wi-Fi.',
-    type: 'cafe',
-  },
-  {
-    id: 'tim-hortons-college',
-    name: 'Tim Hortons',
-    address: '214 College St',
-    lat: 43.6583,
-    lng: -79.3970,
-    hours: 'Mon–Sun: 5:30 AM – 10 PM',
-    description: 'Affordable café close to campus. Good for quick study sessions with coffee.',
-    type: 'cafe',
-  },
-  {
-    id: 'balzacs-dineen',
-    name: 'Balzac\'s Coffee',
-    address: '6 Hoskin Ave',
-    lat: 43.6645,
-    lng: -79.3935,
-    hours: 'Mon–Fri: 7 AM – 7 PM | Sat: 8 AM – 6 PM | Sun: Closed',
-    description: 'Artisan coffee roaster near Hart House. Quiet atmosphere, great for focused study.',
-    type: 'cafe',
-  },
-]
-
 // Helper: get day key from a date string (YYYY-MM-DD)
 function getDayKey(dateStr) {
   const date = new Date(dateStr + 'T12:00:00')
@@ -852,14 +808,23 @@ function getDayKey(dateStr) {
   return days[date.getDay()]
 }
 
-// Helper: check if a building is open at the given date and time
-export function isBuildingOpen(building, dateStr, timeStr) {
-  if (!dateStr || !timeStr || !building.openHours) return true
+// Helper: check if a building is open during the given time slot
+export function isBuildingOpen(building, dateStr, startTime, endTime) {
+  if (!dateStr || !building.openHours) return true
+  if (!startTime && !endTime) return true
   const dayKey = getDayKey(dateStr)
   const dayHours = building.openHours[dayKey]
   if (!dayHours) return false // Closed on this day
-  // Compare time strings (HH:MM format)
-  return timeStr >= dayHours.open && timeStr < dayHours.close
+  // If only startTime provided, check that start is within hours
+  if (startTime && !endTime) {
+    return startTime >= dayHours.open && startTime < dayHours.close
+  }
+  // If only endTime provided, check that end is within hours
+  if (!startTime && endTime) {
+    return endTime > dayHours.open && endTime <= dayHours.close
+  }
+  // Both provided: entire slot must fall within open hours
+  return startTime >= dayHours.open && endTime <= dayHours.close
 }
 
 // Helper: get total free solo spots for a building
@@ -874,9 +839,9 @@ export function getTotalFreeGroupSpots(building) {
 
 // Filter solo spaces in a building by preferences
 export function filterSoloSpaces(building, filters) {
-  // If date/time specified, check if building is open
-  if (filters.date && filters.time) {
-    if (!isBuildingOpen(building, filters.date, filters.time)) return []
+  // If date/time specified, check if building is open during that slot
+  if (filters.date && (filters.startTime || filters.endTime)) {
+    if (!isBuildingOpen(building, filters.date, filters.startTime, filters.endTime)) return []
   }
 
   return building.soloSpaces.filter((space) => {
@@ -902,9 +867,9 @@ export function filterSoloSpaces(building, filters) {
 
 // Filter group spaces in a building by preferences
 export function filterGroupSpaces(building, filters) {
-  // If date/time specified, check if building is open
-  if (filters.date && filters.time) {
-    if (!isBuildingOpen(building, filters.date, filters.time)) return []
+  // If date/time specified, check if building is open during that slot
+  if (filters.date && (filters.startTime || filters.endTime)) {
+    if (!isBuildingOpen(building, filters.date, filters.startTime, filters.endTime)) return []
   }
 
   return building.groupSpaces.filter((space) => {

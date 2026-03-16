@@ -33,7 +33,7 @@ function BuildingDetailPage({ soloFilters, groupFilters }) {
   const handleShare = async () => {
     const shareUrl = window.location.href
     const shareData = {
-      title: `${building.name} — UofT Study Finder`,
+      title: `${building.name} — Study-O`,
       text: `Check out study spaces at ${building.name}!`,
       url: shareUrl,
     }
